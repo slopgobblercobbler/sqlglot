@@ -1910,6 +1910,10 @@ class TestSQLite(Validator):
             self.parse_one("UPDATE OR t SET b = 'x'")
 
     def test_ddl(self):
+        self.validate_identity(
+            "CREATE TABLE t1 (a, UNIQUE (a) CONSTRAINT one)",
+            "CREATE TABLE t1 (a, CONSTRAINT one UNIQUE (a))",
+        )
         for conflict_action in ("ABORT", "FAIL", "IGNORE", "REPLACE", "ROLLBACK"):
             with self.subTest(f"ON CONFLICT {conflict_action}"):
                 self.validate_identity(

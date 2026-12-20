@@ -420,3 +420,15 @@ class SQLiteParser(parser.Parser):
             )
 
         return this
+
+    def _parse_constraint(self) -> exp.Expr | None:
+        constraint = super()._parse_constraint()
+        if (
+            constraint
+            and not isinstance(constraint, exp.Constraint)
+            and self._match(TokenType.CONSTRAINT)
+        ):
+            return self.expression(
+                exp.Constraint(this=self._parse_id_var(), expressions=[constraint])
+            )
+        return constraint
